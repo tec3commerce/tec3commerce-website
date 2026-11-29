@@ -1,0 +1,501 @@
+/* Estilos da página Quem somos */
+
+.page {
+  font-family: var(--font-sans);
+  background: #f5f4fa;
+  color: #16172b;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page a {
+  color: #16172b;
+  text-decoration: none;
+}
+
+/* ---------- seções ---------- */
+
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px) clamp(80px, 10vw, 140px);
+}
+
+.sectionNext {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px) clamp(80px, 10vw, 140px);
+}
+
+.eyebrow,
+.eyebrowPlain {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: #5b4fb0;
+}
+
+.lime {
+  color: #d9f36a;
+}
+
+.title {
+  margin: 16px 0 0;
+  font-size: clamp(40px, 5.2vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 40px;
+  margin-bottom: 40px;
+}
+
+.headSimple {
+  margin-bottom: 40px;
+}
+
+.headText {
+  margin: 0;
+  max-width: 420px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(22, 23, 43, 0.7);
+}
+
+/* ---------- abertura ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.heroCopy {
+  min-width: 0;
+}
+
+.heroTitle {
+  margin: 16px 0 0;
+  font-size: clamp(44px, 6vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.mark {
+  background-image: linear-gradient(#d9f36a, #d9f36a);
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 34%;
+}
+
+.heroText {
+  margin: 28px 0 0;
+  font-size: 19px;
+  line-height: 1.6;
+  color: rgba(22, 23, 43, 0.78);
+  max-width: 620px;
+}
+
+.badges {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  background: #ffffff;
+  border: 1px solid rgba(22, 23, 43, 0.1);
+  border-radius: 100px;
+  padding: 9px 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ceo {
+  margin: 0;
+  max-width: 400px;
+  justify-self: end;
+  width: 100%;
+}
+
+.ceoImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 32px;
+}
+
+.ceoCaption {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ceoName {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ceoRole {
+  font-size: 15px;
+  color: rgba(22, 23, 43, 0.7);
+}
+
+/* ---------- cards (empresa/missão e metodologia) ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gridTop {
+  margin-top: 56px;
+}
+
+.card {
+  border-radius: 32px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cardDark {
+  background: #16172b;
+  color: #f5f4fa;
+}
+
+.cardViolet {
+  background: #b5abfc;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: clamp(28px, 2.8vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(22, 23, 43, 0.8);
+}
+
+.cardTextDark {
+  color: rgba(245, 244, 250, 0.8);
+}
+
+.cardFoot {
+  margin: auto 0 0;
+  padding-top: 8px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.cardFoot b {
+  font-weight: 700;
+}
+
+/* ---------- time ---------- */
+
+.team {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.teamItem {
+  margin: 0;
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #e9e6fd;
+  min-height: 0;
+}
+
+.teamImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+
+.teamCaption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: rgba(22, 23, 43, 0.82);
+  color: #f5f4fa;
+  border-radius: 100px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- onde estamos ---------- */
+
+.onde {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.page a.ondeCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 32px;
+  overflow: hidden;
+  color: #16172b;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.page a.ondeCard:hover {
+  transform: translateY(-4px);
+}
+
+.ondeCard > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.ondeSp {
+  background: #b5abfc;
+}
+
+.ondeSp > img {
+  aspect-ratio: 690/457;
+}
+
+.ondeBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 32px 36px 36px;
+}
+
+.pin {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #16172b;
+}
+
+.ondeAddr {
+  margin-top: auto;
+}
+
+.page a.ondeFoto {
+  color: #f5f4fa;
+  background: #16172b;
+}
+
+.ondeFoto > img {
+  aspect-ratio: 611/1080;
+}
+
+.ondeFoto::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  background: linear-gradient(transparent, rgba(22, 23, 43, 0.88));
+}
+
+.ondeTxt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 28px 28px 30px;
+}
+
+.ondeLabel {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ondeStreet {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.ondeCity {
+  display: block;
+  margin-top: 6px;
+  font-size: 17px;
+}
+
+.ondeMap {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ---------- metodologia ---------- */
+
+.method {
+  background: #ffffff;
+  border: 1px solid rgba(22, 23, 43, 0.08);
+  border-radius: 32px;
+  padding: 40px;
+}
+
+.methodTag {
+  display: inline-block;
+  color: #16172b;
+  border-radius: 100px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.methodTitle {
+  margin-top: 16px;
+}
+
+.violetBg {
+  background: #b5abfc;
+  color: #16172b;
+}
+
+.limeBg {
+  background: #d9f36a;
+  color: #16172b;
+}
+
+.steps {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 0;
+  border-top: 1px solid rgba(22, 23, 43, 0.08);
+}
+
+.step:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.stepN {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.stepList {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(22, 23, 43, 0.74);
+}
+
+/* ---------- responsivo ---------- */
+
+@media (max-width: 1020px) {
+  .pad {
+    padding: 28px !important;
+    min-height: 0 !important;
+    border-radius: 24px !important;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .ceo {
+    justify-self: start;
+    max-width: 340px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .onde {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page a.ondeFoto {
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 760px) {
+  .team {
+    grid-template-columns: 1fr 1fr;
+  }
+  .teamA {
+    grid-column: 1 / -1;
+  }
+  .teamA .teamImg {
+    aspect-ratio: 4/5;
+  }
+}

@@ -3,8 +3,9 @@ import Link from 'next/link';
 import SiteHeader from '@/components/site/SiteHeader';
 import LiveViewers from '@/components/site/LiveViewers';
 import PageEffects from '@/components/site/PageEffects';
+import CtaBox from '@/components/site/CtaBox';
+import SiteFooter from '@/components/site/SiteFooter';
 import { vals } from '@/content/index';
-import { PORTAL_ENABLED } from '@/lib/portal';
 import styles from './page.module.css';
 
 export const metadata: Metadata = { title: 'Tec3 Commerce · Site' };
@@ -184,21 +185,25 @@ export default function Page() {
                     </span>
                   ))}
                 </div>
-                <div className={`${styles.mock} ${styles.servicosBox}`} aria-hidden="true">
+                <div className={`${styles.mock} ${styles.cyanD} ${styles.servicosBox}`}>
                   <div className={styles.servicosRow3}>
                     <span className={styles.servicosDot} />
                     <span className={styles.servicosDot} />
                     <span className={styles.servicosDot} />
+                    <span className={styles.servicosUrl}>usecyan.com.br</span>
                   </div>
-                  <div className={styles.servicosGrid}>
-                    <div className={styles.servicosBox2} />
-                    <div className={styles.servicosBox3} />
-                    <div className={styles.servicosBox2} />
-                  </div>
-                  <div className={styles.servicosRow4}>
-                    <div className={styles.servicosBox4} />
-                    <div className={styles.servicosBox5}>Comprar</div>
-                  </div>
+                  <img
+                    className={styles.servicosShot}
+                    src="/assets/cyan-desktop.jpg"
+                    alt="Home da loja Cyan, feita pela Tec3"
+                  />
+                </div>
+                <div className={`${styles.cyanM} ${styles.servicosPhone}`}>
+                  <img
+                    className={styles.servicosPhoneShot}
+                    src="/assets/cyan-mobile.jpg"
+                    alt="Loja Cyan no celular, feita pela Tec3"
+                  />
                 </div>
               </article>
               {/* marketplaces */}
@@ -445,73 +450,9 @@ export default function Page() {
             </div>
           </section>
           {/* ÁREA DO CLIENTE + CTA FINAL */}
-          <section className={styles.areaSection} id="area">
-            <div className={styles.areaBox} data-reveal="1">
-              <img className={styles.areaImage} aria-hidden="true" src="/assets/icone-tec3.png" alt="" />
-              <div className={styles.areaBox2}>
-                <h2 className={styles.areaTitle}>Vamos colocar sua marca para vender?</h2>
-                <p className={styles.areaText}>Me chama no WhatsApp. Quem responde sou eu, a Bárbara.</p>
-                <div className={`${styles.ctas} ${styles.areaRow}`}>
-                  <a className={`${styles.btn} ${styles.areaButton}`} href={vals.wa}>
-                    Chamar no WhatsApp
-                  </a>
-                  {PORTAL_ENABLED && (
-                    <>
-                      {' '}
-                      <Link className={`${styles.btn} ${styles.ghost} ${styles.areaButton2}`} href="/login">
-                        Já sou cliente · Área do cliente
-                      </Link>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
+          <CtaBox wa={vals.wa} />
         </main>
-        <footer className={styles.footerFooter}>
-          <div className={styles.foot}>
-            <div>
-              <img className={styles.footerImage} src="/assets/logo-tec3.png" alt="Tec3 Commerce" />
-              <p className={styles.footerText}>E-commerce e marketplaces de ponta a ponta. São Paulo, Brasil.</p>
-            </div>
-            <div className={styles.footerStack}>
-              <span className={styles.footerEyebrow}>Tec3</span>
-              <a className={`${styles.link} ${styles.footerLink}`} href="#servicos">
-                Serviços
-              </a>
-              <a className={`${styles.link} ${styles.footerLink}`} href="#nuvemshop">
-                Nuvemshop
-              </a>
-              {PORTAL_ENABLED && (
-                <Link className={`${styles.link} ${styles.footerLink}`} href="/login">
-                  Área do cliente
-                </Link>
-              )}
-            </div>
-            <div className={styles.footerStack}>
-              <span className={styles.footerEyebrow}>TEC·A</span>
-              <a className={`${styles.link} ${styles.footerLink}`} href="#teca">
-                {'Social & lives'}
-              </a>
-              <a className={`${styles.link} ${styles.footerLink}`} href="https://www.instagram.com/atecataon/">
-                @atecataon
-              </a>
-            </div>
-            <div className={styles.footerStack}>
-              <span className={styles.footerEyebrow}>Contato</span>
-              <a className={`${styles.link} ${styles.footerLink}`} href={vals.wa}>
-                WhatsApp
-              </a>
-              <a className={`${styles.link} ${styles.footerLink}`} href="https://www.instagram.com/tec3commerce_/">
-                @tec3commerce_
-              </a>
-            </div>
-          </div>
-          <div className={styles.footerRow}>
-            <span>Parceira Olist OURO · Parceira oficial Stone · Certificada UAPPI</span>{' '}
-            <a href="#topo">Voltar ao topo ↑</a>
-          </div>
-        </footer>
+        <SiteFooter wa={vals.wa} home />
       </div>
       <PageEffects revealDistance={28} revealDuration={800} videos />
     </>

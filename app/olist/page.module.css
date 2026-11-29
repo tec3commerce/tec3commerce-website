@@ -807,3 +807,222 @@
   font-size: 16px;
   line-height: 1.5;
 }
+
+/* ---------- lojas de clientes (carrossel só com CSS) ---------- */
+
+.clientesSection {
+  background: #eeeffc;
+}
+
+.clientesInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px);
+}
+
+.clientesHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 40px;
+}
+
+.clientesEyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1c26d3;
+}
+
+.clientesTitle {
+  margin: 14px 0 0;
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  max-width: 720px;
+}
+
+.clientesText {
+  margin: 0;
+  max-width: 380px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #4a4b63;
+}
+
+.phones {
+  margin-top: 40px;
+  overflow: hidden;
+  padding: 10px 0 40px;
+}
+
+/* 6 lojas, 3 por vez no computador: a faixa tem 200% e desliza meia largura a cada 6s */
+.track {
+  display: flex;
+  width: 200%;
+  animation: ol-slide 12s ease-in-out infinite;
+}
+
+.phones:hover .track {
+  animation-play-state: paused;
+}
+
+.phoneItem {
+  flex: 0 0 calc(100% / 6);
+  margin: 0;
+  padding: 0 14px;
+  box-sizing: border-box;
+}
+
+.phone {
+  max-width: 310px;
+  margin: 0 auto;
+  background: #16172b;
+  border-radius: 38px;
+  padding: 9px;
+  box-shadow: 0 40px 70px -40px rgba(22, 23, 43, 0.65);
+}
+
+.phoneImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 440/760;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 30px;
+}
+
+.phoneCaption {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.phoneKind {
+  font-size: 15px;
+  color: #4a4b63;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 26px;
+  height: 5px;
+  border-radius: 5px;
+  background: rgba(28, 38, 211, 0.18);
+}
+
+.dot:first-child {
+  animation: ol-dot1 12s ease-in-out infinite;
+}
+
+.dot:last-child {
+  animation: ol-dot2 12s ease-in-out infinite;
+}
+
+@keyframes ol-slide {
+  0%,
+  42% {
+    transform: translateX(0);
+  }
+  50%,
+  92% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes ol-dot1 {
+  0%,
+  42% {
+    background: #1c26d3;
+  }
+  50%,
+  92% {
+    background: rgba(28, 38, 211, 0.18);
+  }
+  100% {
+    background: #1c26d3;
+  }
+}
+
+@keyframes ol-dot2 {
+  0%,
+  42% {
+    background: rgba(28, 38, 211, 0.18);
+  }
+  50%,
+  92% {
+    background: #1c26d3;
+  }
+  100% {
+    background: rgba(28, 38, 211, 0.18);
+  }
+}
+
+/* No celular, 1 loja por vez */
+@keyframes ol-slide6 {
+  0%,
+  13% {
+    transform: translateX(0);
+  }
+  16.6%,
+  29.6% {
+    transform: translateX(-16.6667%);
+  }
+  33.3%,
+  46.3% {
+    transform: translateX(-33.3333%);
+  }
+  50%,
+  63% {
+    transform: translateX(-50%);
+  }
+  66.6%,
+  79.6% {
+    transform: translateX(-66.6667%);
+  }
+  83.3%,
+  96% {
+    transform: translateX(-83.3333%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .track {
+    width: 600%;
+    animation: ol-slide6 18s ease-in-out infinite;
+  }
+  .phone {
+    max-width: 250px;
+  }
+  .dots {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .dot {
+    animation: none !important;
+  }
+  .phones {
+    overflow-x: auto;
+  }
+}

@@ -8,8 +8,7 @@ const MENU = [
   { label: 'Brand', href: '#frentes', n: 'i.' },
   { label: 'Eventos', href: '#frentes', n: 'ii.' },
   { label: 'Lives', href: '#frentes', n: 'iii.' },
-  { label: 'Trabalhos', href: '#trabalhos', n: 'iv.' },
-  { label: 'Contato', href: '#contato', n: 'v.' },
+  { label: 'Contato', href: '#contato', n: 'iv.' },
 ];
 
 /** Cabeçalho próprio da TEC·A (abaixo do cabeçalho Tec3) com o menu mobile da marca. */
@@ -40,9 +39,6 @@ export default function TecaHeader({ wa }: { wa: string }) {
             </a>{' '}
             <a className={styles.u} href="#frentes">
               Lives
-            </a>{' '}
-            <a className={styles.u} href="#trabalhos">
-              Trabalhos
             </a>
           </div>
           <a className={`${styles.btn} ${styles.cta} ${styles.headerButton}`} href="#contato">

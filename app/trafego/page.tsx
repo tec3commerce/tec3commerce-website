@@ -67,13 +67,14 @@ export default function Page() {
                   <div className={styles.sectionBox8}>Meta Ads · Instagram e Facebook</div>
                 </div>
                 <div className={`${styles.c} ${styles.sectionBox9}`}>
-                  <div className={styles.sectionBox10}>Qual a melhor panela para indução?</div>
+                  <div className={styles.sectionBox10}>Onde compro caibro para construção?</div>
                   <div className={styles.sectionBox11} />
                   <div className={styles.sectionBox12} />
                   <div className={styles.sectionRow5}>
                     <span className={styles.sectionLabel4} />
                     <span className={styles.sectionLabel5}>
-                      <b className={styles.sectionStrong}>Panela inox 24cm · suamarca</b>Patrocinado
+                      <b className={styles.sectionStrong}>Caibros e madeiras para obra · Risso Madeiras</b>
+                      rissomadeiras.com.br · Patrocinado
                     </span>
                   </div>
                   <div className={styles.sectionBox13}>Anúncios no ChatGPT</div>

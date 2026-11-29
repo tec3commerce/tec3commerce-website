@@ -180,40 +180,47 @@ export default function Page() {
                   </a>
                 </p>
               </div>
-              {/* mini editor animado */}
-              <div className={styles.ipanemaBox} data-reveal="1" data-delay="120" aria-hidden="true">
-                <div className={styles.ipanemaRow2}>
-                  <span className={styles.ipanemaDot2} />
-                  <span className={styles.ipanemaDot2} />
-                  <span className={styles.ipanemaDot2} /> <span className={styles.ipanemaLabel2}>Editor · Ipanema</span>{' '}
-                  <span className={styles.ipanemaPill}>Publicar</span>
-                </div>
-                <div className={styles.ipanemaGrid}>
-                  <div className={styles.ipanemaStack}>
-                    <div className={styles.ipanemaEyebrow}>Seções</div>
-                    <div className={styles.ipanemaBox2}>Cabeçalho</div>
-                    <div className={styles.ipanemaBox3}>Banner principal</div>
-                    <div className={styles.ipanemaBox4}>Vitrine</div>
-                    <div className={styles.ipanemaBox2}>Depoimentos</div>
-                    <div className={styles.ipanemaBox2}>Rodapé</div>
-                    <svg className={styles.ipanemaIcon} width="22" height="22" viewBox="0 0 24 24">
-                      <path d="M4 2l16 9-7 2-3 7z" fill="#1B2140" stroke="#FFFFFF" strokeWidth="1.5" />
-                    </svg>
+              {/* layout Ipanema (print real) */}
+              <div className={styles.ipanemaShot} data-reveal="1" data-delay="120">
+                <a
+                  className={styles.ipanemaBox}
+                  href="https://www.nuvemshop.com.br/loja-layouts-nuvem/ipanema"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <div className={styles.ipanemaRow2}>
+                    <span className={styles.ipanemaDot2} />
+                    <span className={styles.ipanemaDot2} />
+                    <span className={styles.ipanemaDot2} />
+                    <span className={styles.ipanemaLabel2}>Layout Ipanema · desktop e celular</span>
                   </div>
-                  <div className={styles.ipanemaStack2}>
-                    <div className={styles.ipanemaBox5} />
-                    <div className={styles.ipanemaRow3}>
-                      <span className={styles.ipanemaPill2}>COMPRAR</span>
-                    </div>
-                    <div className={styles.ipanemaGrid2}>
-                      <div className={styles.ipanemaBox6} />
-                      <div className={styles.ipanemaBox6} />
-                      <div className={styles.ipanemaBox6} />
-                    </div>
-                    <div className={styles.ipanemaBox7} />
-                    <div className={styles.ipanemaBox8} />
-                  </div>
-                </div>
+                  <img
+                    className={styles.ipanemaImg}
+                    src="/assets/layout-ipanema.jpg"
+                    alt="Layout Ipanema da Nuvemshop no computador e no celular"
+                  />
+                </a>
+                <a
+                  className={styles.ipanemaButton}
+                  href="https://www.nuvemshop.com.br/loja-layouts-nuvem/ipanema"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Ver o layout Ipanema na Nuvemshop{' '}
+                  <svg
+                    aria-hidden="true"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </a>
               </div>
             </div>
           </section>

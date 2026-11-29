@@ -62,7 +62,7 @@ export default function Page() {
           <section className={styles.section} aria-label="Eventos de lançamento de marca">
             <div className={styles.row} data-reveal="1">
               <div>
-                <div className={styles.eyebrow}>Eventos · Lançamento de marca</div>
+                <div className={styles.eyebrow}>Eventos · Stories dos bastidores</div>
                 <h2 className={styles.title}>Carol Vaz Home</h2>
               </div>
               <p className={styles.text}>
@@ -72,9 +72,9 @@ export default function Page() {
             <p className={`${styles.hint} ${styles.text2}`}>Deslize para o lado →</p>
             <div className={`${styles.c3} ${styles.reel} ${styles.eventosLancamentoBox}`}>
               {vals.videos.map((v, i) => (
-                <figure key={i} className={styles.eventosLancamentoBox2} data-reveal="1" data-delay={v.delay}>
+                <figure key={i} className={styles.story} data-reveal="1" data-delay={v.delay}>
                   <video
-                    className={styles.eventosLancamentoVideo}
+                    className={styles.storyVideo}
                     src={v.src}
                     poster={v.poster}
                     autoPlay
@@ -84,39 +84,96 @@ export default function Page() {
                     preload="auto"
                     aria-label={v.label}
                   />
-                  <figcaption className={styles.eventosLancamentoBox3}>{v.label}</figcaption>
+                  <div className={styles.storyTop} aria-hidden="true">
+                    <div className={styles.storyBars}>
+                      {v.bars.map((b, j) => (
+                        <span key={j} className={styles.storyBar}>
+                          <i className={`${styles.storyFill} ${styles[b]}`} />
+                        </span>
+                      ))}
+                    </div>
+                    <div className={styles.storyHead}>
+                      <span className={styles.storyAvatar}>TEC·A</span>
+                      <b>Bastidores</b>
+                      <span className={styles.storyBrand}>Carol Vaz Home</span>
+                    </div>
+                  </div>
+                  <figcaption className={styles.storyCaption}>
+                    <small className={styles.storyKicker}>{v.kicker}</small>
+                    {v.label}
+                  </figcaption>
                 </figure>
               ))}
             </div>
           </section>
-          {/* GRAVAÇÃO DE CONTEÚDO */}
-          <section className={styles.section} aria-label="Gravação de conteúdo">
+          {/* LIVES */}
+          <section className={styles.section} aria-label="Lives">
             <div className={styles.row} data-reveal="1">
               <div>
-                <div className={styles.eyebrow}>Gravação de conteúdo · Redes sociais</div>
+                <div className={styles.eyebrow}>Lives · Cozinha ao vivo</div>
                 <h2 className={styles.title}>PurisVitta</h2>
               </div>
               <p className={styles.text}>
-                Roteiro, direção e captação no lugar certo: o produto em uso, nas mãos de quem conhece a marca.
+                Roteiro, direção e transmissão: o produto em uso, ao vivo, nas mãos de quem conhece a marca.
               </p>
             </div>
             <p className={`${styles.hint} ${styles.text2}`}>Deslize para o lado →</p>
-            <div className={`${styles.c6} ${styles.reel} ${styles.small} ${styles.gravacaoConteudoBox}`}>
-              {vals.clips.map((v, i) => (
-                <video
-                  key={i}
-                  className={styles.gravacaoConteudoVideo}
-                  data-reveal="1"
-                  data-delay={v.delay}
-                  src={v.src}
-                  poster={v.poster}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  aria-label={v.label}
-                />
+            <div className={`${styles.c3} ${styles.reel} ${styles.lvs}`}>
+              {vals.lives.map((l, i) => (
+                <figure key={i} className={styles.lv} data-reveal="1" data-delay={l.delay}>
+                  <video
+                    className={styles.lvVideo}
+                    src={l.src}
+                    poster={l.poster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    aria-label="Live da PurisVitta"
+                  />
+                  <div className={styles.lvShade} />
+                  <div className={styles.lvTop}>
+                    <span className={styles.lvOn}>
+                      <i className={styles.lvOnDot} />
+                      AO VIVO
+                    </span>
+                    <span className={styles.lvViewers}>
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        aria-hidden="true"
+                      >
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      {l.viewers}
+                    </span>
+                  </div>
+                  <div className={styles.lvChat} aria-hidden="true">
+                    {/* lista duplicada para o chat subir sem emenda */}
+                    <div className={styles.lvChatList}>
+                      {[...l.chat, ...l.chat].map(([u, m], j) => (
+                        <p key={j} className={styles.lvMsg}>
+                          <b>{u}</b> {m}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                  <div className={styles.lvProd}>
+                    <em className={styles.lvBadge}>DESTAQUE</em>
+                    <img className={styles.lvProdImg} src="/assets/panela.jpg" alt="" />
+                    <div className={styles.lvProdText}>
+                      <b>Panela em aço inox</b>
+                      Oferta da live
+                    </div>
+                    <span className={styles.lvBuy}>Comprar</span>
+                  </div>
+                </figure>
               ))}
             </div>
           </section>
@@ -187,40 +244,6 @@ export default function Page() {
                 </li>
               ))}
             </ol>
-          </section>
-          {/* TRABALHOS */}
-          <section className={styles.trabalhosSection} id="trabalhos">
-            <div className={styles.trabalhosRow} data-reveal="1">
-              <h2 className={styles.trabalhosTitle}>Trabalhos</h2>
-              <a className={`${styles.u} ${styles.link}`} href="https://www.instagram.com/atecataon/">
-                Mais no Instagram
-              </a>
-            </div>
-            <div className={styles.c2}>
-              {vals.cases.map((c, i) => (
-                <article key={i} className={styles.trabalhosCard} data-reveal="1">
-                  {c.hasImg && (
-                    <>
-                      <img className={styles.trabalhosImage} src={c.img} alt={c.t} />
-                    </>
-                  )}
-                  {c.noImg && (
-                    <>
-                      <div className={styles.trabalhosRow2}>
-                        <span className={styles.eyebrow}>{c.ph}</span>
-                      </div>
-                    </>
-                  )}
-                  <div className={styles.trabalhosRow3}>
-                    <div>
-                      <div className={styles.trabalhosEyebrow}>{c.k}</div>
-                      <h3 className={styles.trabalhosTitle2}>{c.t}</h3>
-                    </div>
-                    <img className={styles.trabalhosImage2} src="/assets/teca-icone.svg" alt="" />
-                  </div>
-                </article>
-              ))}
-            </div>
           </section>
           {/* CONTATO */}
           <section className={styles.section2} id="contato">
