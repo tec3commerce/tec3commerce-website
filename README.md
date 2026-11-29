@@ -56,8 +56,14 @@ Na Netlify, defina `NEXT_PUBLIC_API_URL=https://api.tec3commerce.com.br`.
 A sessão fica num cookie da API, então o site precisa estar no mesmo domínio dela
 (`tec3commerce.com.br` e `api.tec3commerce.com.br`). Pelo endereço `*.netlify.app` o login não se mantém.
 
-A proteção das rotas é feita no navegador pelo `PortalShell`: sem sessão vai para `/login?next=...`;
-logado com o papel errado vai para a própria área. Quem garante o acesso aos dados é a API.
+A proteção das rotas é feita no navegador pelo `PortalShell`. Na área do cliente: sem sessão vai para
+`/login?next=...`; logado com o papel errado vai para a própria área. Quem garante o acesso aos dados é a API.
+
+O admin é escondido: não há link para ele no site e, para quem não é admin (inclusive sem login), `/admin/*`
+responde 404. Para entrar, abra `/login` direto pelo endereço; o admin vai para `/admin` depois do login.
+
+`NEXT_PUBLIC_PORTAL_ENABLED` controla só o que é do cliente: os links "Área do cliente" do site e a rota
+`/area-do-cliente`. Desligado, `/login` e `/admin` continuam funcionando pelo endereço, sem link.
 
 ### Onde editar
 

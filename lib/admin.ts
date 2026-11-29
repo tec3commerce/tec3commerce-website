@@ -95,3 +95,33 @@ export function accessStatus(c: Client): { label: string; tone: 'ok' | 'pending'
   if (!c.user?.hasPassword) return { label: 'Convite pendente', tone: 'pending' };
   return { label: 'Ativo', tone: 'ok' };
 }
+
+// ---------- Acessos de admin ----------
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  active: boolean;
+  /** false = ainda não aceitou o convite. */
+  hasPassword: boolean;
+  lastLoginAt: string | null;
+  createdAt: string;
+  /** É o admin logado. */
+  isYou: boolean;
+}
+
+export const adminUsers = {
+  list: () => apiFetch<AdminUser[]>('/admin/admins'),
+  create: (input: { name: string; email: string }) =>
+    apiFetch<AdminUser>('/admin/admins', { method: 'POST', json: input }),
+  setActive: (id: string, active: boolean) =>
+    apiFetch<AdminUser>(`/admin/admins/${id}`, { method: 'PATCH', json: { active } }),
+  invite: (id: string) => apiFetch<void>(`/admin/admins/${id}/invite`, { method: 'POST' }),
+};
+
+export function adminAccessStatus(a: AdminUser): { label: string; tone: 'ok' | 'pending' | 'off' } {
+  if (!a.active) return { label: 'Removido', tone: 'off' };
+  if (!a.hasPassword) return { label: 'Convite pendente', tone: 'pending' };
+  return { label: 'Ativo', tone: 'ok' };
+}

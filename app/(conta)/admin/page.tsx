@@ -7,7 +7,8 @@ import styles from '@/components/auth/portal.module.css';
 // Início do admin. Boletos e arquivos entram nas próximas fases (dentro da página de cada cliente).
 const SECTIONS = [
   ['Clientes', 'Cadastre, edite e exclua clientes, e envie o convite de acesso.', '/admin/clientes'],
-  ['Boletos', 'Suba os boletos em PDF de cada cliente, na aba Boletos da página dele.', '/admin/clientes'],
+  ['Boletos', 'Cadastre o link ou a linha digitável dos boletos de cada cliente, na aba Boletos da página dele.', '/admin/clientes'],
+  ['Admin', 'Crie acessos para outras pessoas da equipe entrarem no painel.', '/admin/admins'],
   ['Arquivos', 'Envie contratos, relatórios e outros documentos para cada cliente.', null],
 ] as const;
 

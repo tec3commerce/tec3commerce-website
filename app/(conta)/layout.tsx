@@ -1,15 +1,12 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import SessionProvider from '@/components/auth/SessionProvider';
-import { PORTAL_ENABLED } from '@/lib/portal';
 
 // Login, área do cliente e admin: fora dos buscadores.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default function ContaLayout({ children }: { children: React.ReactNode }) {
-  // Portal desligado: login, área do cliente e admin não existem para o visitante.
-  if (!PORTAL_ENABLED) notFound();
-
+  // Login e admin sempre respondem pelo endereço (sem link no site quando o portal está desligado).
+  // A área do cliente é ligada/desligada no próprio layout dela.
   return (
     <>
       <link
