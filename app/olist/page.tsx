@@ -624,6 +624,40 @@ export default function Page() {
               </div>
             </div>
           </section>
+          {/* LOJAS DE CLIENTES */}
+          <section className={styles.clientesSection} id="clientes">
+            <div className={styles.clientesInner}>
+              <div className={styles.clientesHead} data-reveal="1">
+                <div>
+                  <div className={styles.clientesEyebrow}>Clientes Tec3</div>
+                  <h2 className={styles.clientesTitle}>Lojas que a gente colocou no ar.</h2>
+                </div>
+                <p className={styles.clientesText}>
+                  Moda, calçados, acessórios, casa e ferramentas. Cada uma com a sua cara e pensada primeiro para o
+                  celular.
+                </p>
+              </div>
+              <div className={styles.phones}>
+                <div className={styles.track}>
+                  {vals.stores.map((st) => (
+                    <figure key={st.n} className={styles.phoneItem}>
+                      <div className={styles.phone}>
+                        <img className={styles.phoneImg} src={st.src} alt={st.alt} loading="lazy" />
+                      </div>
+                      <figcaption className={styles.phoneCaption}>
+                        <b>{st.n}</b>
+                        <span className={styles.phoneKind}>{st.d}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.dots} aria-hidden="true">
+                <i className={styles.dot} />
+                <i className={styles.dot} />
+              </div>
+            </div>
+          </section>
           <section className={styles.sectionSection3}>
             <div className={`${styles.pad} ${styles.sectionRow10}`} data-reveal="1">
               <div className={styles.sectionBox16}>

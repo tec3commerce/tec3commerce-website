@@ -1,0 +1,131 @@
+/* Bloco final de contato (home e Quem somos) */
+
+.section {
+  padding: 0 clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px);
+}
+
+.box {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: #16172b;
+  color: #f5f4fa;
+  border-radius: 32px;
+  padding: clamp(32px, 4vw, 52px) clamp(24px, 4vw, 56px);
+  position: relative;
+  overflow: hidden;
+}
+
+.icon {
+  position: absolute;
+  right: -60px;
+  bottom: -110px;
+  height: 300px;
+  width: auto;
+  opacity: 0.06;
+  filter: invert(1);
+  animation: cta-spin 60s linear infinite;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d9f36a;
+}
+
+.title {
+  margin: 12px 0 0;
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.accent {
+  color: #d9f36a;
+}
+
+.text {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 560px;
+  color: rgba(245, 244, 250, 0.78);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  border-radius: 100px;
+  font-size: 16px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.25s,
+    box-shadow 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #d9f36a;
+  color: #16172b;
+  padding: 17px 28px;
+  font-weight: 700;
+}
+
+.main:hover {
+  color: #16172b;
+}
+
+.ghost {
+  border: 1.5px solid rgba(245, 244, 250, 0.5);
+  color: #f5f4fa;
+  padding: 16px 26px;
+  font-weight: 500;
+}
+
+.ghost:hover {
+  color: #16172b;
+  background: #f5f4fa;
+}
+
+@media (max-width: 640px) {
+  .ctas > a {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@keyframes cta-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

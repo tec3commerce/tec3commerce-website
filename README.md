@@ -32,6 +32,8 @@ app/
 components/
   site/SiteHeader.tsx        cabeçalho e menu mobile compartilhados (+ SiteHeader.module.css)
   site/SimpleFooter.tsx      rodapé das páginas internas (+ SimpleFooter.module.css)
+  site/SiteFooter.tsx        rodapé completo da home e de Quem somos (+ SiteFooter.module.css)
+  site/CtaBox.tsx            bloco final de contato "Próximo passo" da home e de Quem somos
   site/PageEffects.tsx       animação de entrada [data-reveal] e autoplay dos vídeos
   site/LiveViewers.tsx       contador animado da live (home)
   teca/TecaHeader.tsx        cabeçalho e menu próprios da TEC·A (usa app/teca/page.module.css)
@@ -64,6 +66,12 @@ responde 404. Para entrar, abra `/login` direto pelo endereço; o admin vai para
 
 `NEXT_PUBLIC_PORTAL_ENABLED` controla só o que é do cliente: os links "Área do cliente" do site e a rota
 `/area-do-cliente`. Desligado, `/login` e `/admin` continuam funcionando pelo endereço, sem link.
+
+### Página Quem somos
+
+`/quem-somos` está no ar pelo endereço, mas os links para ela (menu do topo, menu mobile e rodapé) ficam ocultos
+enquanto `NEXT_PUBLIC_QUEM_SOMOS_ENABLED` não for `true`. Desligada, a página também sai dos buscadores (noindex).
+Para publicar: defina `NEXT_PUBLIC_QUEM_SOMOS_ENABLED=true` no ambiente do build (Netlify) e faça um novo deploy.
 
 ### Onde editar
 

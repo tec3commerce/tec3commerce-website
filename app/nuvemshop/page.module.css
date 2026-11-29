@@ -155,61 +155,6 @@
     transform: translateY(-8px);
   }
 }
-@keyframes nv-swap {
-  0%,
-  30% {
-    transform: translateY(0);
-  }
-  40%,
-  70% {
-    transform: translateY(calc(100% + 10px));
-  }
-  80%,
-  100% {
-    transform: translateY(0);
-  }
-}
-@keyframes nv-swap2 {
-  0%,
-  30% {
-    transform: translateY(0);
-  }
-  40%,
-  70% {
-    transform: translateY(calc(-100% - 10px));
-  }
-  80%,
-  100% {
-    transform: translateY(0);
-  }
-}
-@keyframes nv-cursor {
-  0%,
-  25% {
-    transform: translate(0, 0);
-  }
-  35%,
-  65% {
-    transform: translate(0, 58px);
-  }
-  75%,
-  100% {
-    transform: translate(0, 0);
-  }
-}
-@keyframes nv-color {
-  0%,
-  45% {
-    background: #dde1f0;
-  }
-  55%,
-  95% {
-    background: #d9f36a;
-  }
-  100% {
-    background: #dde1f0;
-  }
-}
 @keyframes nv-grow {
   from {
     transform: scaleY(0);
@@ -590,19 +535,30 @@
   font-weight: 700;
 }
 
+.ipanemaShot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+}
+
 .ipanemaBox {
+  display: block;
+  width: 100%;
   background: #ffffff;
   border: 1px solid rgba(44, 51, 87, 0.12);
   border-radius: 28px;
   box-shadow: 0 40px 80px -46px rgba(44, 51, 87, 0.55);
   overflow: hidden;
+  text-decoration: none;
 }
 
 .ipanemaRow2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 18px;
+  padding: 12px 16px;
   border-bottom: 1px solid rgba(44, 51, 87, 0.1);
 }
 
@@ -615,136 +571,36 @@
 
 .ipanemaLabel2 {
   margin-left: 10px;
+  flex: 1;
+  min-width: 0;
+  background: #f7f8fc;
+  border-radius: 100px;
+  padding: 5px 14px;
   font-size: 12px;
   font-weight: 600;
   color: #4a5072;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ipanemaPill {
-  margin-left: auto;
+.ipanemaImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.page a.ipanemaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   background: #2c3357;
   color: #ffffff;
   border-radius: 100px;
-  padding: 5px 12px;
-  font-size: 11px;
+  padding: 14px 22px;
+  font-size: 15px;
   font-weight: 600;
-}
-
-.ipanemaGrid {
-  display: grid;
-  grid-template-columns: 38% 62%;
-  min-height: 340px;
-}
-
-.ipanemaStack {
-  border-right: 1px solid rgba(44, 51, 87, 0.1);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  position: relative;
-}
-
-.ipanemaEyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #6a6f8c;
-}
-
-.ipanemaBox2 {
-  font-size: 13px;
-  font-weight: 600;
-  background: #f7f8fc;
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-
-.ipanemaBox3 {
-  font-size: 13px;
-  font-weight: 600;
-  background: #eef0f7;
-  border-radius: 10px;
-  padding: 10px 12px;
-  border: 1.5px solid #2c3357;
-  animation: nv-swap 6s ease-in-out infinite;
-}
-
-.ipanemaBox4 {
-  font-size: 13px;
-  font-weight: 600;
-  background: #f7f8fc;
-  border-radius: 10px;
-  padding: 10px 12px;
-  animation: nv-swap2 6s ease-in-out infinite;
-}
-
-.ipanemaIcon {
-  position: absolute;
-  left: 62%;
-  top: 96px;
-  animation: nv-cursor 6s ease-in-out infinite;
-}
-
-.ipanemaStack2 {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: #f7f8fc;
-}
-
-.ipanemaBox5 {
-  height: 16px;
-  width: 40%;
-  border-radius: 6px;
-  background: #dde1f0;
-}
-
-.ipanemaRow3 {
-  height: 120px;
-  border-radius: 14px;
-  animation: nv-color 6s ease-in-out infinite;
-  display: flex;
-  align-items: flex-end;
-  padding: 12px;
-}
-
-.ipanemaPill2 {
-  background: #1b2140;
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 700;
-  border-radius: 100px;
-  padding: 5px 10px;
-}
-
-.ipanemaGrid2 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.ipanemaBox6 {
-  height: 70px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid rgba(44, 51, 87, 0.1);
-}
-
-.ipanemaBox7 {
-  height: 10px;
-  width: 70%;
-  border-radius: 6px;
-  background: #dde1f0;
-}
-
-.ipanemaBox8 {
-  height: 10px;
-  width: 50%;
-  border-radius: 6px;
-  background: #dde1f0;
+  text-decoration: none;
 }
 
 /* ---------- checkout ---------- */
@@ -1011,6 +867,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
+  container-type: inline-size;
 }
 
 .beneficiosStack[data-tone='navy'] {
@@ -1034,10 +891,11 @@
 }
 
 .beneficiosBox {
-  font-size: clamp(34px, 3.4vw, 48px);
+  font-size: clamp(22px, 13cqw, 40px);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1;
+  line-height: 1.05;
+  min-width: 0;
 }
 
 .beneficiosBox2 {

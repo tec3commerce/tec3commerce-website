@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { PORTAL_ENABLED } from '@/lib/portal';
+import { QUEM_SOMOS_ENABLED } from '@/lib/quemSomos';
 import styles from './SiteHeader.module.css';
 
-export type PageId = 'inicio' | 'nuvemshop' | 'olist' | 'marketplaces' | 'trafego' | 'teca' | 'connect';
+export type PageId = 'inicio' | 'nuvemshop' | 'olist' | 'marketplaces' | 'trafego' | 'teca' | 'connect' | 'quem';
 
 const NAV: [PageId, string, string][] = [
   ['nuvemshop', 'Nuvemshop', '/nuvemshop'],
@@ -13,6 +14,8 @@ const NAV: [PageId, string, string][] = [
   ['marketplaces', 'Marketplaces', '/marketplaces'],
   ['trafego', 'Tráfego pago', '/trafego'],
   ['teca', 'TEC·A', '/teca'],
+  // Links para Quem somos ficam ocultos enquanto NEXT_PUBLIC_QUEM_SOMOS_ENABLED não for "true".
+  ...(QUEM_SOMOS_ENABLED ? ([['quem', 'Quem somos', '/quem-somos']] as [PageId, string, string][]) : []),
 ];
 const MENU: [PageId, string, string][] = [['inicio', 'Início', '/'], ...NAV, ['connect', 'TEC3 Connect', '/connect']];
 
